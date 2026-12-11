@@ -7,7 +7,7 @@ import { contacts } from "../data/content";
 <section id="contacts" class="section contacts" aria-labelledby="contacts-title">
   <div class="container contacts__grid">
     <figure class="contacts__photo">
-      <img src="/img/facade-620.webp" srcset="/img/facade-310.webp 310w, /img/facade-620.webp 620w"
+      <img src={`${import.meta.env.BASE_URL}img/facade-620.webp`} srcset={`${import.meta.env.BASE_URL}img/facade-310.webp 310w, ${import.meta.env.BASE_URL}img/facade-620.webp 620w`}
         sizes="(min-width: 1024px) 360px, 60vw" width="620" height="776" loading="lazy" decoding="async"
         alt="Вхід до центру «Нейромед» на вул. Гаджеги, 7а: вітрини й вивіска «Нейромед»" />
     </figure>

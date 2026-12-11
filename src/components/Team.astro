@@ -14,10 +14,10 @@ import { doctors, specialties } from "../data/content";
   <div class="container team__photo-wrap">
     <picture data-rec="SP-R002">
       <source media="(min-width: 640px)" type="image/webp"
-        srcset="/img/team-wide-768.webp 768w, /img/team-wide-1280.webp 1280w, /img/team-wide-1920.webp 1920w"
+        srcset={`${import.meta.env.BASE_URL}img/team-wide-768.webp 768w, ${import.meta.env.BASE_URL}img/team-wide-1280.webp 1280w, ${import.meta.env.BASE_URL}img/team-wide-1920.webp 1920w`}
         sizes="(min-width: 1400px) 1240px, 92vw" width="1920" height="823" />
-      <img class="team__photo" src="/img/team-800.webp"
-        srcset="/img/team-480.webp 480w, /img/team-800.webp 800w, /img/team-1200.webp 1200w"
+      <img class="team__photo" src={`${import.meta.env.BASE_URL}img/team-800.webp`}
+        srcset={`${import.meta.env.BASE_URL}img/team-480.webp 480w, ${import.meta.env.BASE_URL}img/team-800.webp 800w, ${import.meta.env.BASE_URL}img/team-1200.webp 1200w`}
         sizes="calc(100vw - 40px)" width="1200" height="800" loading="lazy" decoding="async"
         alt="Команда медичного центру «Нейромед» у білих сорочках у холі центру" />
     </picture>
@@ -26,8 +26,8 @@ import { doctors, specialties } from "../data/content";
     <ul class="docs">
       {doctors.map((d) => (
         <li class="doc">
-          <img class="doc__img" data-rec="SP-R002" src={`/img/${d.img}-240.webp`}
-            srcset={`/img/${d.img}-160.webp 160w, /img/${d.img}-240.webp 240w, /img/${d.img}-360.webp 360w`}
+          <img class="doc__img" data-rec="SP-R002" src={`${import.meta.env.BASE_URL}img/${d.img}-240.webp`}
+            srcset={`${import.meta.env.BASE_URL}img/${d.img}-160.webp 160w, ${import.meta.env.BASE_URL}img/${d.img}-240.webp 240w, ${import.meta.env.BASE_URL}img/${d.img}-360.webp 360w`}
             sizes="(min-width: 900px) 120px, 96px" width="240" height="300" loading="lazy" decoding="async"
             alt={`${d.name}, ${d.role.toLowerCase()}`} />
           <div class="doc__body">
