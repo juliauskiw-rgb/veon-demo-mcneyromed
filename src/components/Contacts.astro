@@ -1,0 +1,73 @@
+---
+// #contacts — concept §8 row 7: the Ψ stem ends here — the door of the centre (frame of the client's video)
+// and the address; big phone button, Telegram, e-mail, schedule table, route (S-F005).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/content";
+---
+<section id="contacts" class="section contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <figure class="contacts__photo">
+      <img src="/img/facade-620.webp" srcset="/img/facade-310.webp 310w, /img/facade-620.webp 620w"
+        sizes="(min-width: 1024px) 360px, 60vw" width="620" height="776" loading="lazy" decoding="async"
+        alt="Вхід до центру «Нейромед» на вул. Гаджеги, 7а: вітрини й вивіска «Нейромед»" />
+    </figure>
+    <div class="contacts__body">
+      <svg class="contacts__fork" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+        <path d="M14 7 C14 40 60 30 60 64" /><path d="M60 7 L60 64" /><path d="M106 7 C106 40 60 30 60 64" />
+      </svg>
+      <div class="contacts__stemmed">
+        <h2 id="contacts-title" class="h2">Як нас знайти</h2>
+        <p class="contacts__address">{contacts.street} ({contacts.streetOld}), {contacts.city}</p>
+        <div class="contacts__actions" data-rec="UX-R007">
+          <a class="btn btn--primary btn--lg num" href={contacts.tel}><Icon name="phone" />{contacts.phone}</a>
+          <a class="btn btn--ghost" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+        </div>
+        <ul class="contacts__links">
+          <li><a class="link" href={contacts.mailto}><Icon name="mail" />{contacts.email}</a></li>
+          <li><a class="link" href={contacts.map} target="_blank" rel="noopener"><Icon name="pin" />Прокласти маршрут</a></li>
+        </ul>
+        <table class="hours">
+          <caption>Графік роботи</caption>
+          <tbody>
+            {contacts.schedule.map((s) => <tr><th scope="row">{s.days}</th><td class="num">{s.hours}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .contacts__photo { margin: 0; max-width: 360px; }
+  .contacts__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--color-brand-pale); }
+  .contacts__body { padding-left: calc(60px - var(--bar) / 2); }
+  .contacts__fork { width: 120px; height: 64px; overflow: visible; margin-left: calc(-60px + var(--bar) / 2); }
+  .contacts__fork path { fill: none; stroke: var(--color-brand); stroke-width: var(--bar); stroke-linecap: round; }
+  .contacts__stemmed { position: relative; display: grid; gap: var(--s3); padding-left: calc(var(--bar) + var(--s4)); }
+  .contacts__stemmed::before { content: ""; position: absolute; left: 0; top: -2px; bottom: 0; width: var(--bar); border-radius: 0 0 var(--radius-pill) var(--radius-pill); background: var(--color-brand); }
+  .contacts__address { margin: 0; font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.15; max-width: 18ch; }
+  .contacts__actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .contacts__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+  .contacts__links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+  .hours { border-collapse: collapse; width: 100%; max-width: 26rem; }
+  .hours caption { text-align: left; font-weight: 600; padding-bottom: var(--s1); }
+  .hours th, .hours td { padding: 0.625rem 0; border-top: 2px solid var(--color-brand-pale); }
+  .hours th { text-align: left; font-weight: 400; }
+  .hours td { text-align: right; font-weight: 600; white-space: nowrap; padding-left: var(--s2); }
+  .contacts__body { min-width: 0; }
+  @media (max-width: 479px) {
+    .contacts__body { padding-left: 0; }
+    .contacts__fork { display: none; }
+    .contacts__stemmed { padding-left: calc(var(--bar) + var(--s2)); }
+    .contacts__stemmed::before { border-radius: var(--radius-pill); }
+    .contacts__actions .btn { width: 100%; padding-inline: 1rem; }
+    .contacts__actions .btn--lg { font-size: 1.0625rem; }
+    .contacts__photo { max-width: 240px; }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .contacts__photo { grid-column: 1 / span 4; margin-top: var(--s8); }
+    .contacts__body { grid-column: 6 / span 7; }
+  }
+</style>

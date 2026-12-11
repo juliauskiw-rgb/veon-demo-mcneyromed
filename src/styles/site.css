@@ -1,0 +1,72 @@
+/* Shared site styles for МЦ «Нейромед» (concept §8 «Дизайн-система»). Colours and fonts only via tokens.css. */
+body { font-size: var(--fs-body); line-height: 1.6; font-synthesis: none; caret-color: var(--color-accent); scrollbar-color: var(--color-brand) var(--color-brand-pale); }
+::selection { background: var(--color-brand); color: var(--color-text); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-bg); transition: none; }
+.on-dark :focus-visible { outline-color: var(--color-bg); box-shadow: 0 0 0 6px var(--color-room); }
+.skip-link { border-radius: var(--radius); font-weight: 600; }
+
+/* Section rhythm */
+.section { padding-block: var(--section); }
+.section--pale { background: var(--color-brand-pale); }
+.section__head { display: grid; gap: var(--s2); margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 4rem); max-width: 46rem; }
+.h2 { margin: 0; font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.005em; }
+.h3 { margin: 0; font-size: var(--fs-h3); line-height: 1.2; }
+.lead { margin: 0; font-size: var(--fs-lead); line-height: 1.5; color: var(--color-muted); max-width: 40rem; }
+.muted { color: var(--color-muted); }
+
+/* Buttons: one filled recipe (primary), one outlined (ghost) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+  min-height: var(--control); padding: 0 1.5rem; border-radius: var(--radius-pill);
+  font: 600 1.0625rem/1.2 var(--font-body); text-decoration: none; white-space: nowrap;
+  border: 2px solid var(--color-accent);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn .icon { flex: none; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn--ghost { background: transparent; color: var(--color-accent); }
+.btn--ghost:hover { background: var(--color-brand-pale); }
+.btn:active { transform: scale(.98); }
+.btn--sm { min-height: 44px; padding: 0 1.125rem; font-size: 0.9375rem; }
+.btn--lg { min-height: var(--control); padding: 0 1.75rem; font-size: 1.125rem; }
+.on-dark .btn--ghost { background: transparent; color: var(--color-bg); border-color: var(--color-bg); }
+
+/* Text links */
+.link { color: var(--color-accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--dur-fast) var(--ease-out); }
+.link:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
+
+/* FutureLink: looks like a quiet link, never like an error */
+.future-link { color: var(--color-muted); font-weight: 500; font-size: var(--fs-small); min-height: 44px; gap: 0.5rem; }
+.future-link__text { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.future-link:hover .future-link__text { color: var(--color-text); }
+.future-link__note[aria-hidden="true"] { left: 0; transform: translate(0, -4px); font-weight: 500; font-size: 0.8125rem; padding: 0.4rem 0.65rem; border-radius: 8px; }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { transform: translate(0, 0); }
+.on-sage .future-link { color: var(--color-text); }
+.on-sage .future-link__note[aria-hidden="true"] { top: auto; bottom: calc(100% + 0.25rem); }
+
+/* Tabular figures for prices and numbers */
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Mobile bar spacing: the page never hides content under the bar */
+@media (max-width: 899px) {
+  body { padding-bottom: var(--mobile-bar-h); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
+.future-link.is-end .future-link__note[aria-hidden="true"] { left: auto; right: 0; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* Mobile path tabs: hidden panels only once the script has switched the block into tabs (.js + .is-tabbed) */
+@media (max-width: 899px) {
+  .js .paths__cols.is-tabbed { gap: 0; }
+  .js .paths__cols.is-tabbed .path { grid-area: 1 / 1; transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s; }
+  .js .paths__cols.is-tabbed .path:not(.is-active) { visibility: hidden; opacity: 0; transform: translateX(8px); transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s 250ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .paths__cols.is-tabbed .path, .js .paths__cols.is-tabbed .path:not(.is-active) { transition: none; transform: none; }
+}

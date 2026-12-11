@@ -1,0 +1,73 @@
+/* Hallmark · shape: fork-index · genre: editorial · theme: custom · job: book · idea: "Ψ — три шляхи, один центр: гілки для себе, для близької людини, для дитини сходяться в один номер і одну адресу" · vibe: "спокійно, гідно, конкретно, по-людськи"
+ * paper: #FFFFFF · accent: #2D5A47 · display: Brygada 1918 · body: Fira Sans · hero: H1 на всю ширину, під ним розвилка Ψ з трьох посилань, що сходиться в кнопки дзвінка і Telegram · nav: біла шапка з телефоном і Telegram, мобільна — «Подзвонити» з підписом і нижня панель · footer: шавлієве поле з адресою, графіком, соцмережами · imagery: client photos · signature: розвилка Ψ тричі на сторінці (перший екран, шляхи, контакти)
+ * axes: light/roman-serif/chromatic-green · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, оригінал фасаду лише кадр відео 854×480; показано вертикальним кадром невеликого розміру, команда й портрети з фото клієнта */
+/* Hallmark · waive 80 · div.paths__join, svg.fork__lines, svg.contacts__fork · розвилка Ψ — знак логотипа клієнта і затверджена signature концепції (concept.md §5), а не декоративна ілюстрація */
+/* Hallmark · waive 7b · paper #FFFFFF · чистий білий фон затверджено в concept.md (Look — фон), тепло дають шавлієві поля */
+/* Client design tokens: from design/concept.md (veon-concept colors, fonts). */
+
+@font-face { font-family: "Brygada 1918"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/brygada-1918-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Brygada 1918"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/brygada-1918-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Brygada 1918"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/brygada-1918-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Brygada 1918"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/brygada-1918-latin-500-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/fira-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/fira-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/fira-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/fira-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/fira-sans-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/fira-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* Colour roles (concept.md, «Палітра») */
+  --color-bg: #FFFFFF;          /* фон, шапка, текст на темному */
+  --color-text: #17241E;        /* заголовки й текст */
+  --color-muted: #4A5953;       /* підписи, пояснення */
+  --color-brand: #7EAA92;       /* поле й графіка: розвилка, футер (не для білого тексту) */
+  --color-brand-pale: #E3ECE6;  /* поля #paths, #prices, підкладка портретів */
+  --color-accent: #2D5A47;      /* дія: кнопки, посилання, смуги гілок */
+  --color-accent-hover: #234838;
+  --color-accent-ink: var(--color-bg); /* текст на кнопці дії, 7.88:1 */
+  --color-room: #1E3A30;        /* «тиха кімната» — лише блок конфіденційності */
+
+  /* Type */
+  --font-display: "Brygada 1918", "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-figure: clamp(4rem, 2rem + 9vw, 10rem);
+  --fs-h1: clamp(1.875rem, 1.05rem + 3.4vw, 4.25rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+
+  /* Space (multiples of 8) */
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem; --s12: 6rem; --s16: 8rem;
+  --space: clamp(1.25rem, 0.3rem + 4vw, 5rem);
+  --section: clamp(4rem, 2.6rem + 5.5vw, 8rem);
+  --container: 1240px;
+  --gap: 1.5rem;
+
+  /* Shape */
+  --radius: 12px;
+  --radius-pill: 999px;
+  --bar: 14px;
+  --control: 52px;
+
+  /* Chrome */
+  --header-h: 64px;
+  --mobile-bar-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 150ms;
+}
+@media (min-width: 900px) {
+  :root { --header-h: 72px; }
+}

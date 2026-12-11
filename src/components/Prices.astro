@@ -1,0 +1,59 @@
+---
+// #prices — concept §8 row 6: open table grouped by the three paths (UX-R003). Only positions without
+// discrepancies (S-F007; disputed ones from S-F009 are not shown). Sums right-aligned, tabular figures.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { priceGroups, contacts } from "../data/content";
+---
+<section id="prices" class="section section--pale prices" aria-labelledby="prices-title" data-rec="UX-R003">
+  <div class="container prices__grid">
+    <div class="prices__head">
+      <h2 id="prices-title" class="h2">Перший прийом психіатра — від 1800 грн</h2>
+      <p class="lead">Ціни перших прийомів і діагностики, у гривнях.</p>
+    </div>
+    <div class="prices__groups">
+      {priceGroups.map((g) => (
+        <div class="pgroup">
+          <h3 class="pgroup__title"><span class="pgroup__bar" aria-hidden="true"></span>{g.title}</h3>
+          <table class="ptable">
+            <caption class="visually-hidden">{g.title}: ціни, грн</caption>
+            <tbody>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.name}</th>
+                  <td class="num">{r.price}{r.extra && <span class="ptable__extra"> {r.extra}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <div class="prices__foot">
+        <a class="btn btn--primary" href={contacts.tel}><Icon name="phone" />Подзвонити</a>
+        <p class="prices__note">Повний прайс — уточнюйте за телефоном.</p>
+        <FutureLink>Усі ціни</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prices__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .prices__head { display: grid; gap: var(--s2); align-content: start; }
+  .prices__groups { display: grid; gap: var(--s6); }
+  .pgroup { display: grid; gap: var(--s2); }
+  .pgroup__title { margin: 0; display: flex; align-items: center; gap: var(--s2); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2; }
+  .pgroup__bar { flex: none; width: 40px; height: var(--bar); border-radius: var(--radius-pill); background: var(--color-accent); }
+  .ptable { width: 100%; border-collapse: separate; border-spacing: 0 2px; background: var(--color-bg); border-radius: var(--radius); overflow: hidden; }
+  .ptable th, .ptable td { background: var(--color-brand-pale); padding: 0.875rem 0; vertical-align: baseline; }
+  .ptable th { text-align: left; font-weight: 400; padding-right: var(--s2); }
+  .ptable td { text-align: right; font-weight: 600; font-size: 1.125rem; white-space: nowrap; }
+  .ptable__extra { display: block; font-weight: 400; font-size: var(--fs-small); color: var(--color-muted); }
+  .prices__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+  .prices__note { margin: 0; color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .prices__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .prices__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--s4)); }
+    .prices__groups { grid-column: 6 / span 7; }
+  }
+</style>

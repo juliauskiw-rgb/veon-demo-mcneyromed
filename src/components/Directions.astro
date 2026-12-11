@@ -1,0 +1,65 @@
+---
+// #directions — concept §8 row 4: the figure «0–100+» (S-F002) and one index of 9 directions
+// (business_lines) instead of two duplicated lists (UX-R006). Neurology, therapy, ECG — «Також у центрі».
+import FutureLink from "./FutureLink.astro";
+import { directions, directionsAlso } from "../data/content";
+---
+<section id="directions" class="section dirs" aria-labelledby="dirs-title" data-rec="UX-R006">
+  <div class="container dirs__grid">
+    <div class="dirs__intro">
+      <p class="dirs__figure num" aria-hidden="true">0–100+</p>
+      <h2 id="dirs-title" class="h2">Від 0 до 100+: дев’ять напрямів в одному центрі</h2>
+      <p class="lead">Допомагаємо людям від народження до глибокої старості.</p>
+    </div>
+    <ul class="dirs__list">
+      {directions.map((d) => (
+        <li class="dir">
+          <h3 class="dir__name">{d.name}</h3>
+          <p class="dir__text">{d.text}</p>
+          <div class="dir__meta">
+            {d.who && <span class="dir__who">{d.who}</span>}
+            <FutureLink>Детальніше про напрям</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="dirs__also">
+      <h3 class="dirs__also-title">Також у центрі</h3>
+      <ul class="dirs__list dirs__list--also">
+        {directionsAlso.map((d) => (
+          <li class="dir">
+            <h4 class="dir__name">{d.name}</h4>
+            <p class="dir__text">{d.text}</p>
+            <div class="dir__meta"><FutureLink>Детальніше про напрям</FutureLink></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dirs__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .dirs__intro { display: grid; gap: var(--s2); align-content: start; }
+  .dirs__figure { margin: 0 0 var(--s1); font-family: var(--font-display); font-size: var(--fs-figure); line-height: 0.9; letter-spacing: -0.02em; color: var(--color-accent); white-space: nowrap; }
+  .dirs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s6); }
+  .dir { display: grid; gap: var(--s1); padding-block: var(--s3); border-top: 2px solid var(--color-brand-pale); align-content: start; }
+  .dir__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2; }
+  .dir__text { margin: 0; color: var(--color-muted); max-width: 36rem; }
+  .dir__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); }
+  .dir__who { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.75rem; border-radius: var(--radius-pill); background: var(--color-brand-pale); font-size: var(--fs-small); font-weight: 500; }
+  .dirs__also { display: grid; gap: var(--s2); }
+  .dirs__also-title { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--fs-body); color: var(--color-muted); }
+  @media (min-width: 768px) {
+    .dirs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dirs__list--also { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .dirs__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s8); }
+    .dirs__intro { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + var(--s4)); }
+    .dirs__figure { font-size: min(var(--fs-figure), 9.5vw); }
+    .dirs__grid > .dirs__list { grid-column: 6 / span 7; }
+    .dirs__also { grid-column: 6 / span 7; }
+    .dirs__list--also .dir__name { font-size: 1.375rem; }
+  }
+</style>

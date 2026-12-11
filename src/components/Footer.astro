@@ -1,0 +1,60 @@
+---
+// Footer — concept §5: sage field, dark text; logo, address, phone, schedule, socials, future pages.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials, futureFooter } from "../data/content";
+---
+<footer class="site-footer on-sage">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="МЦ «Нейромед» — на початок сторінки"><Logo class="flogo" /></a>
+      <p>Центр психічного здоров’я в Ужгороді з 2015 року.</p>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Контакти</h2>
+      <a class="site-footer__phone num" href={contacts.tel}>{contacts.phone}</a>
+      <a href={contacts.mailto}>{contacts.email}</a>
+      <a href={contacts.map} target="_blank" rel="noopener">{contacts.street}</a>
+      <a href="#contacts">Адреса і графік</a>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Графік</h2>
+      {contacts.schedule.map((s) => <p class="num">{s.days}: {s.hours}</p>)}
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Соцмережі</h2>
+      {socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.name}</a>)}
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <ul class="site-footer__future">
+      {futureFooter.map((f) => <li><FutureLink>{f}</FutureLink></li>)}
+    </ul>
+    <p class="site-footer__copy">© 2026 МЦ «Нейромед», Ужгород</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-brand); color: var(--color-text); padding-block: var(--s8) var(--s4); }
+  .site-footer__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .site-footer__logo { display: inline-flex; color: var(--color-text); min-height: 44px; align-items: center; }
+  :global(.flogo) { display: block; width: 200px; height: auto; }
+  .site-footer__brand p { margin: var(--s2) 0 0; max-width: 22rem; }
+  .site-footer__col { display: grid; align-content: start; gap: 0.125rem; }
+  .site-footer__col p { margin: 0; padding-block: 0.25rem; }
+  .site-footer__h { margin: 0 0 var(--s1); font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; }
+  .site-footer a { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; min-height: 40px; width: fit-content; }
+  .site-footer a:hover { text-decoration-thickness: 2px; }
+  .site-footer__phone { font-weight: 600; font-size: 1.25rem; }
+  .site-footer__bottom { margin-top: var(--s6); padding-top: var(--s3); border-top: 2px solid var(--color-text); display: grid; gap: var(--s2); }
+  .site-footer__future { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .site-footer__copy { margin: 0; font-size: var(--fs-small); }
+  .site-footer :focus-visible { box-shadow: 0 0 0 6px var(--color-bg); }
+  @media (min-width: 768px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid { grid-template-columns: 4fr 3fr 3fr 2fr; gap: var(--gap); }
+    .site-footer__bottom { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

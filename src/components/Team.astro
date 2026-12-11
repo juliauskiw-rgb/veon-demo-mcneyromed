@@ -1,0 +1,64 @@
+---
+// #team — concept §8 row 5: fact headline (S-F008, S-F003), the client's team photo 21:9 (3:2 on phones),
+// a list (not cards) of four doctors with photos on the client's site. No experience — not in the facts.
+import FutureLink from "./FutureLink.astro";
+import { doctors, specialties } from "../data/content";
+---
+<section id="team" class="section team" aria-labelledby="team-title" data-rec="UX-R004">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="team-title" class="h2">16 фахівців, 10 спеціальностей</h2>
+      <p class="lead">У команді — {specialties}.</p>
+    </div>
+  </div>
+  <div class="container team__photo-wrap">
+    <picture data-rec="SP-R002">
+      <source media="(min-width: 640px)" type="image/webp"
+        srcset="/img/team-wide-768.webp 768w, /img/team-wide-1280.webp 1280w, /img/team-wide-1920.webp 1920w"
+        sizes="(min-width: 1400px) 1240px, 92vw" width="1920" height="823" />
+      <img class="team__photo" src="/img/team-800.webp"
+        srcset="/img/team-480.webp 480w, /img/team-800.webp 800w, /img/team-1200.webp 1200w"
+        sizes="calc(100vw - 40px)" width="1200" height="800" loading="lazy" decoding="async"
+        alt="Команда медичного центру «Нейромед» у білих сорочках у холі центру" />
+    </picture>
+  </div>
+  <div class="container">
+    <ul class="docs">
+      {doctors.map((d) => (
+        <li class="doc">
+          <img class="doc__img" data-rec="SP-R002" src={`/img/${d.img}-240.webp`}
+            srcset={`/img/${d.img}-160.webp 160w, /img/${d.img}-240.webp 240w, /img/${d.img}-360.webp 360w`}
+            sizes="(min-width: 900px) 120px, 96px" width="240" height="300" loading="lazy" decoding="async"
+            alt={`${d.name}, ${d.role.toLowerCase()}`} />
+          <div class="doc__body">
+            <h3 class="doc__name">{d.name}</h3>
+            <p class="doc__role">{d.role}</p>
+            {d.degree && <p class="doc__degree">{d.degree}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="team__more"><FutureLink>Усі фахівці</FutureLink></div>
+  </div>
+</section>
+
+<style>
+  .team__photo-wrap { margin-bottom: var(--s6); }
+  .team__photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--color-brand-pale); }
+  .docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doc { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); align-items: center; padding-block: var(--s3); border-top: 2px solid var(--color-brand-pale); }
+  .doc__img { width: 96px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--color-brand-pale); }
+  .doc__body { display: grid; gap: 0.25rem; }
+  .doc__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+  .doc__role { margin: 0; color: var(--color-muted); line-height: 1.45; }
+  .doc__degree { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--color-accent); }
+  .team__more { margin-top: var(--s3); }
+  @media (min-width: 640px) {
+    .team__photo { aspect-ratio: 21 / 9; }
+  }
+  @media (min-width: 900px) {
+    .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); }
+    .doc { grid-template-columns: 120px minmax(0, 1fr); }
+    .doc__img { width: 120px; }
+  }
+</style>

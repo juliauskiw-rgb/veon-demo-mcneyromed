@@ -1,0 +1,44 @@
+---
+// #first-step — concept §8 row 3: slogan in large italic, a vertical stem with three moments (no numbers),
+// and the one dark field on the page — «тиха кімната» about confidentiality (S-F002, S-F010).
+---
+<section id="first-step" class="section first" aria-labelledby="first-title">
+  <div class="container first__grid">
+    <div class="first__main">
+      <h2 id="first-title" class="h2">Перший крок — один дзвінок або повідомлення</h2>
+      <ol class="first__steps">
+        <li><strong>Сьогодні</strong> — дзвінок або повідомлення в Telegram у робочі години.</li>
+        <li><strong>На прийомі</strong> — до 50 хвилин розмови з лікарем.</li>
+        <li><strong>Далі</strong> — план діагностики й лікування разом із лікарем.</li>
+      </ol>
+    </div>
+    <aside class="room on-dark" aria-labelledby="room-title">
+      <h3 id="room-title" class="h3">Конфіденційно й анонімно — за бажанням</h3>
+      <ul class="room__list">
+        <li>Можна звернутися за близьку людину без неї — приймаємо звернення як пацієнтів, так і родичів.</li>
+        <li>Консультація нарколога — за передоплатою 50%. Якщо скасувати менш ніж за 24 години або не прийти, передоплата не повертається.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .first__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .first__main { display: grid; gap: var(--s4); align-content: start; }
+  .first__slogan { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); line-height: 1.1; max-width: 16ch; }
+  .first__steps { list-style: none; margin: var(--s4) 0 0; padding: 0 0 0 calc(var(--bar) + var(--s3)); position: relative; display: grid; gap: var(--s6); }
+  .first__steps::before { content: ""; position: absolute; left: 0; top: 0.35em; bottom: 0.35em; width: var(--bar); border-radius: var(--radius-pill); background: var(--color-brand); }
+  .first__steps li { position: relative; font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.35; max-width: 30rem; }
+  .first__steps li::before { content: ""; position: absolute; left: calc(-1 * (var(--bar) + var(--s3))); top: 0.45em; width: var(--bar); height: var(--bar); border-radius: 50%; background: var(--color-accent); }
+  .first__steps strong { font-weight: 600; }
+  .room { background: var(--color-room); color: var(--color-bg); border-radius: var(--radius); padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); display: grid; gap: var(--s4); align-content: start; }
+  .room .h3 { color: var(--color-bg); max-width: 18ch; }
+  .room__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+  .room__list li { padding-top: var(--s3); border-top: 1px solid var(--color-accent); color: var(--color-brand-pale); line-height: 1.55; }
+  .room__list li:first-child { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.35; color: var(--color-bg); }
+  @media (min-width: 1024px) {
+    .first__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .first__main { grid-column: 1 / span 7; }
+    .room { grid-column: 8 / span 5; }
+  }
+</style>

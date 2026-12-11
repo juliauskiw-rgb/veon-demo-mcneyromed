@@ -1,0 +1,24 @@
+---
+// Mobile bottom bar «Подзвонити / Telegram» (ux §6, UX-R002): replaces the floating widget (I-003).
+// Appears after the first screen (site.ts); without JS it is simply always visible.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/content";
+---
+<div class="mbar" data-rec="UX-R002,UX-R007" aria-label="Швидкий зв’язок" role="region">
+  <a class="btn btn--primary" href={contacts.tel}><Icon name="phone" />Подзвонити</a>
+  <a class="btn btn--ghost" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+</div>
+
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s1);
+    padding: 8px var(--space) calc(8px + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: 1px solid var(--color-brand-pale);
+    transition: transform 300ms var(--ease-out);
+  }
+  .mbar .btn { padding-inline: 0.75rem; }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+  @media (min-width: 900px) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>
